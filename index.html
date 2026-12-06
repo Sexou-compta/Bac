@@ -230,9 +230,11 @@ const SOCIAL_ICONS = {"tiktok": "data:image/webp;base64,UklGRuAHAABXRUJQVlA4WAoA
 SOCIAL_ICONS.youtube = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect width='28' height='20' rx='5' fill='%23ff0000'/%3E%3Cpath d='M11 5.5v9l8-4.5z' fill='%23fff'/%3E%3C/svg%3E";
 /* ---------- فيديوهات YouTube : الوضعية -> رابط الفيديو ---------- */
 const YT_WS = { '16': 'wCLO01nFokc' };
+/* بكالوريات المحاسبة : الوحدة -> { رقم الموضوع : الفيديو } */
+const YT_BAC = { u02: { '05': 'bmknOiW4f2s', '07': 'bmknOiW4f2s' } };
 /* نافذة الإعلان على فيديو جديد : تطلع مرة وحدة لكل تلميذ، حتى تاريخ until */
-const YT_POP = { id: 'wCLO01nFokc', until: '2026-12-11T00:00:00+01:00',
-  title: 'أول فيديو في القناة 🎬', text: 'الوضعية 16 (وضعيات شاملة) محلولة كاملة · الأسئلة الـ 8 خطوة بخطوة' };
+const YT_POP = { id: 'bmknOiW4f2s', until: '2026-12-13T00:00:00+01:00',
+  title: 'فيديو جديد في القناة 🎬', text: 'الاهتلاك المتناقص + المتزايد من الصفر · بكالوريا 2023 و 2024' };
 const CONFIG = {
   bacDate: null,
   sumFrom: '2026-11-28T13:00:00+01:00',                              // تاريخ ظهور ملخصات ومواضيع الاقتصاد والقانون — مثال: '2026-11-29T17:00:00' (قبلها: فقط بـ ?preview)
@@ -964,7 +966,9 @@ async function renderBac(v, u, k) {
   const s = await img(u.id + '-bac', 'bs' + k, 'الموضوع');
   const done = new Set(store.get('bac_' + u.id, [])).has(k);
   const i = u.bac.indexOf(b), prev = u.bac[i - 1], next = u.bac[i + 1];
+  const yt = (YT_BAC[u.id] || {})[k];
   v.innerHTML = `<p class="hint">${b.topics}</p>${s}
+    ${yt ? ytCard(yt, 'bac-' + u.id + '-' + k) : ''}
     <button class="btn-pink w100" id="solBtn" onclick="showBacSol('${u.id}','${k}')">💡 اظهر التصحيح النموذجي</button><div id="sol"></div>
     <button class="${done ? 'btn-ok' : 'btn-line'} w100" style="margin-top:10px" id="doneBtn" onclick="markBac('${u.id}','${k}')">${done ? '✅ أنجزت هذا الموضوع' : '☐ علّم هذا الموضوع كمُنجز'}</button>
     <div class="nav">
