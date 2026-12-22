@@ -552,6 +552,31 @@ const UNITS = [
     { q:"بقيت في 31/12 طوابع بريدية قيمتها 1,800 دج. القيد:", o:["من ح/486 إلى ح/626 بـ 1,800 دج", "من ح/626 إلى ح/486 بـ 1,800 دج", "من ح/486 إلى ح/64 بـ 1,800 دج", "لا قيد"], a:0, e:"الطوابع البريدية الباقية ← أعباء معاينة مسبقا بقيمتها: من ح/486 إلى ح/626." },
   ],
  },
+ {
+  // مخبية حتى يعطي الأستاذ تاريخ الفتح (تبان غير بـ ?preview). bacSoon: البكالوريات "قريبا" حتى يحلها مع تلاميذ الحضوري
+  id: 'u08', num: '08', title: 'تحليل النتائج حسب الطبيعة', from: '2099-01-01T00:00:00+01:00',
+  sub: 'حساب النتائج، النسب، قدرة التمويل الذاتي',
+  axes: [
+    { title: 'السلسلة 01: تحليل النتائج حسب الطبيعة', from: 1, to: 8 },
+    { title: 'مجاهيل: الانطلاق من قدرة التمويل الذاتي ومن مجموع المنتوجات والأعباء', from: 9, to: 10 },
+  ],
+  corr: (() => { const m = {}; for (let i = 1; i <= 10; i++) { const k = String(i).padStart(2, '0'); m[k] = ['u08-co', 'co' + k]; } return m; })(),
+  exLabels: {},
+  videos: {},
+  bac: [], bacSoon: true,
+  resPages: ['rs01','rs02','rs03','rs04'],
+  calcs: [],
+  quiz: [
+    { q:"القيمة المضافة للاستغلال تساوي:", o:["إنتاج السنة المالية − استهلاك السنة المالية", "رقم الأعمال − أعباء المستخدمين", "إنتاج السنة المالية − الضرائب والرسوم", "رقم الأعمال − المشتريات المستهلكة"], a:0, e:"المستوى 3 = المستوى 1 − المستوى 2." },
+    { q:"ح/72 رصيدو مدين 50,000 دج. في إنتاج السنة المالية:", o:["نطرحو 50,000 دج", "نزيدو 50,000 دج", "ما ندخلوهش في الحساب", "نحطوه مع الاستهلاك"], a:0, e:"رصيد مدين = إنتاج منتقص ← يُطرح. رصيد دائن = إنتاج مخزّن ← يُضاف." },
+    { q:"القيمة المضافة 900,000 دج ورقم الأعمال 1,500,000 دج. معدل الإدماج:", o:["60%", "40%", "166%", "90%"], a:0, e:"900,000 ÷ 1,500,000 = 0,60 = 60%." },
+    { q:"القيمة المضافة 1,200,000 دج ومعدل الإدماج 30%. رقم الأعمال:", o:["4,000,000 دج", "360,000 دج", "1,560,000 دج", "840,000 دج"], a:0, e:"رقم الأعمال = القيمة المضافة ÷ معدل الإدماج = 1,200,000 ÷ 0,30 = 4,000,000 دج." },
+    { q:"المستخدمين 45% من القيمة المضافة، والدولة 15%. حصة إجمالي فائض الاستغلال:", o:["40%", "60%", "30%", "85%"], a:0, e:"مجموع النسب الثلاث = 100% ← 100 − 45 − 15 = 40%." },
+    { q:"مؤسسة إنتاجية، صافي النتيجة 405,000 دج (77 و 67 معدومان، الضريبة 19%). النتيجة العادية قبل الضرائب:", o:["500,000 دج", "481,950 دج", "328,050 دج", "424,000 دج"], a:0, e:"405,000 ÷ (1 − 0,19) = 405,000 ÷ 0,81 = 500,000 دج." },
+    { q:"قدرة التمويل الذاتي انطلاقا من صافي النتيجة: واش نديرو بـ ح/752؟", o:["نطرحوه", "نزيدوه", "نقسموه", "ما ندخلوهش"], a:0, e:"752 و 765 و 767 و 78 تُطرح. 652 و 665 و 667 و 68 تُضاف." },
+    { q:"مجموع منتوجات الأنشطة العادية − مجموع أعبائها يعطينا:", o:["النتيجة الصافية للأنشطة العادية", "النتيجة العادية قبل الضرائب", "النتيجة العملياتية", "إجمالي فائض الاستغلال"], a:0, e:"الضرائب (ح/69) داخلة في مجموع الأعباء، علابيها النتيجة تخرج صافية." },
+  ],
+ },
 ];
 
 /* ---------- Devoirs et examens (فروض و اختبارات) ----------
@@ -609,7 +634,7 @@ const store = {
 function toast(t) { const el = $('toast'); el.innerText = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200); }
 
 /* Chargement des images : une image = un petit fichier img/<pack>/<clé>.webp (généré par tools/split-packs.js) */
-const IMGS = /*IMGS*/{"ft-01":["ts1","ts2","tc1a","tc1b","tc1c","tc2a","tc2b","tc2c"],"u02-bac":["bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11"],"u02-co":["co01","co02","co03","co04","co05","co06","co07","co08","co09","co10","co11","co12","co13","co14","co15","co16","co17","co18","co19","co20","co21","co22","co23","co24","co25","co26","co27","co28","co29","co30","co31","co32","co33","co34","co35","co36","co42","co43","co44","co45","co46","co47","co48"],"u02-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07","ex08","ex09","ex10","ex11","ex12","ex13","ex14","ex15","ex16","ex17","ex18","ex19","ex20","ex21","ex22","ex23","ex24","ex25","ex26","ex27","ex28","ex29","ex30","ex31","ex32","ex33","ex34","ex35","ex36","ex37","ex38","ex39","ex40","ex41","ex42","ex43","ex44","ex45","ex46","ex47","ex48"],"u02-res":["rs00","rs01","rs02","rs03","rs04","rs05","rs06","rs07","rs08"],"u02b-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08"],"u02b-co":["co01","co02","co03","co04","co05","co06","co07"],"u02b-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07"],"u02b-res":["rs01","rs02"],"u03-bac":["bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bs12","bs13","bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11","bc12","bc13"],"u03-co":["co01","co02","co03","co04","co05","co06","co07","co08","co09"],"u03-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07","ex08","ex09"],"u03-res":["rs01","rs02","rs03","rs04","rs05","rs06","rs07","rs08","rs09","rs10","rs11","rs12","rs13","rs14","rs15","rs16"],"u04-bac":["bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bs12","bs13","bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11","bc12","bc13"],"u04-co":["co01","co02","co03","co04","co05","co06","co07","co08","co09","co10","co11","co12"],"u04-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07","ex08","ex09","ex10","ex11","ex12"],"u04-res":["rs01","rs02","rs03","rs04","rs05"],"u04b-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bs01","bs02","bs03","bs04","bs05","bs06"],"u04b-co":["co01","co02","co03","co04","co05","co06","co07","co08","co09","co10"],"u04b-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07","ex08","ex09","ex10"],"u04b-res":["rs01","rs02","rs03","rs04"],"u04c-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bs01","bs02","bs03","bs04","bs05","bs06"],"u04c-co":["co01","co02","co03","co04","co05","co06","co07"],"u04c-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07"],"u04c-res":["rs01","rs02"],"dr-2017":["c1p1","c1p2","c2p1","c2p2","s1p1","s2p1"],"dr-2018":["c1p1","c1p2","c2p1","c2p2","s1p1","s2p1"],"dr-2019":["c1p1","c1p2","c2p1","c2p2","c2p3","s1p1","s2p1"],"dr-2020":["c1p1","c1p2","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"dr-2021":["c1p1","c1p2","c1p3","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"dr-2022":["c1p1","c1p2","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"dr-2023":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"dr-2024":["c1p1","c1p2","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"dr-2025":["c1p1","c1p2","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"dr-2026":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2017":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2018":["c1p1","c1p2","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2019":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2020":["c1p1","c1p2","c1p3","c1p4","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2021":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2022":["c1p1","c1p2","c1p3","c1p4","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"ec-2023":["c1p1","c1p2","c1p3","c1p4","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2024":["c1p1","c1p2","c2p1","s1p1","s1p2","s2p1","s2p2"],"ec-2025":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2026":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ma-2017":["c1e2","c1e4","c2e2","c2e4","s1e2","s1e4","s2e2","s2e4"],"ma-2018":["c1e3","c1e4","c2e3","c2e4","s1e3","s1e4","s2e3","s2e4"],"ma-2019":["c1e1","c1e4","c2e2","c2e4","s1e1","s1e4","s2e2","s2e4"],"ma-2020":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2021":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2022":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2023":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2024":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2025":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2026":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"u05-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11","bc12","bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bs12"],"u05-co":["co01","co02","co03","co04","co05","co06"],"u05-ex":["ex01","ex02","ex03","ex04","ex05","ex06"],"u05-res":["rs01"],"u06-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11","bc12","bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bs12"],"u06-co":["co01","co02","co03","co04","co05"],"u06-ex":["ex01","ex02","ex03","ex04","ex05"],"u06-res":["rs01"],"ws":["c01a","c01b","c02a","c02b","c03a","c03b","c04a","c04b","c05a","c05b","c06a","c06b","c07a","c07b","c08a","c09a","c09b","c10a","c10b","c11a","c11b","c12a","c12b","c13a","c14a","c14b","c15a","c15b","c16a","c16b","c16c","c17a","c17b","c18a","c18b","c19a","c19b","c20a","c20b","c20c","c21a","c21b","c22a","c22b","c22c","c23a","c23b","c24a","c24b","c24c","c25a","c25b","c26a","c26b","c27a","c27b","c27c","s01a","s02a","s03a","s04a","s05a","s06a","s07a","s08a","s09a","s10a","s11a","s12a","s13a","s14a","s15a","s16a","s16b","s17a","s18a","s19a","s20a","s20b","s21a","s22a","s22b","s23a","s24a","s24b","s25a","s26a","s26b","s27a","s27b"]}/*/IMGS*/;
+const IMGS = /*IMGS*/{"ft-01":["ts1","ts2","tc1a","tc1b","tc1c","tc2a","tc2b","tc2c"],"u02-bac":["bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11"],"u02-co":["co01","co02","co03","co04","co05","co06","co07","co08","co09","co10","co11","co12","co13","co14","co15","co16","co17","co18","co19","co20","co21","co22","co23","co24","co25","co26","co27","co28","co29","co30","co31","co32","co33","co34","co35","co36","co42","co43","co44","co45","co46","co47","co48"],"u02-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07","ex08","ex09","ex10","ex11","ex12","ex13","ex14","ex15","ex16","ex17","ex18","ex19","ex20","ex21","ex22","ex23","ex24","ex25","ex26","ex27","ex28","ex29","ex30","ex31","ex32","ex33","ex34","ex35","ex36","ex37","ex38","ex39","ex40","ex41","ex42","ex43","ex44","ex45","ex46","ex47","ex48"],"u02-res":["rs00","rs01","rs02","rs03","rs04","rs05","rs06","rs07","rs08"],"u02b-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08"],"u02b-co":["co01","co02","co03","co04","co05","co06","co07"],"u02b-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07"],"u02b-res":["rs01","rs02"],"u03-bac":["bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bs12","bs13","bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11","bc12","bc13"],"u03-co":["co01","co02","co03","co04","co05","co06","co07","co08","co09"],"u03-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07","ex08","ex09"],"u03-res":["rs01","rs02","rs03","rs04","rs05","rs06","rs07","rs08","rs09","rs10","rs11","rs12","rs13","rs14","rs15","rs16"],"u04-bac":["bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bs12","bs13","bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11","bc12","bc13"],"u04-co":["co01","co02","co03","co04","co05","co06","co07","co08","co09","co10","co11","co12"],"u04-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07","ex08","ex09","ex10","ex11","ex12"],"u04-res":["rs01","rs02","rs03","rs04","rs05"],"u04b-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bs01","bs02","bs03","bs04","bs05","bs06"],"u04b-co":["co01","co02","co03","co04","co05","co06","co07","co08","co09","co10"],"u04b-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07","ex08","ex09","ex10"],"u04b-res":["rs01","rs02","rs03","rs04"],"u04c-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bs01","bs02","bs03","bs04","bs05","bs06"],"u04c-co":["co01","co02","co03","co04","co05","co06","co07"],"u04c-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07"],"u04c-res":["rs01","rs02"],"dr-2017":["c1p1","c1p2","c2p1","c2p2","s1p1","s2p1"],"dr-2018":["c1p1","c1p2","c2p1","c2p2","s1p1","s2p1"],"dr-2019":["c1p1","c1p2","c2p1","c2p2","c2p3","s1p1","s2p1"],"dr-2020":["c1p1","c1p2","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"dr-2021":["c1p1","c1p2","c1p3","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"dr-2022":["c1p1","c1p2","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"dr-2023":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"dr-2024":["c1p1","c1p2","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"dr-2025":["c1p1","c1p2","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"dr-2026":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2017":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2018":["c1p1","c1p2","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2019":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2020":["c1p1","c1p2","c1p3","c1p4","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2021":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2022":["c1p1","c1p2","c1p3","c1p4","c2p1","c2p2","s1p1","s1p2","s2p1","s2p2"],"ec-2023":["c1p1","c1p2","c1p3","c1p4","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2024":["c1p1","c1p2","c2p1","s1p1","s1p2","s2p1","s2p2"],"ec-2025":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ec-2026":["c1p1","c1p2","c1p3","c2p1","c2p2","c2p3","s1p1","s1p2","s2p1","s2p2"],"ma-2017":["c1e2","c1e4","c2e2","c2e4","s1e2","s1e4","s2e2","s2e4"],"ma-2018":["c1e3","c1e4","c2e3","c2e4","s1e3","s1e4","s2e3","s2e4"],"ma-2019":["c1e1","c1e4","c2e2","c2e4","s1e1","s1e4","s2e2","s2e4"],"ma-2020":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2021":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2022":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2023":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2024":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2025":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"ma-2026":["c1e1","c1e2","c1e3","c1e4","c2e1","c2e2","c2e3","c2e4","s1e1","s1e2","s1e3","s1e4","s2e1","s2e2","s2e3","s2e4"],"u05-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11","bc12","bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bs12"],"u05-co":["co01","co02","co03","co04","co05","co06"],"u05-ex":["ex01","ex02","ex03","ex04","ex05","ex06"],"u05-res":["rs01"],"u06-bac":["bc01","bc02","bc03","bc04","bc05","bc06","bc07","bc08","bc09","bc10","bc11","bc12","bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bs12"],"u06-co":["co01","co02","co03","co04","co05"],"u06-ex":["ex01","ex02","ex03","ex04","ex05"],"u06-res":["rs01"],"u08-co":["co01","co02","co03","co04","co05","co06","co07","co08","co09","co10"],"u08-ex":["ex01","ex02","ex03","ex04","ex05","ex06","ex07","ex08","ex09","ex10"],"u08-res":["rs01","rs02","rs03","rs04"],"ws":["c01a","c01b","c02a","c02b","c03a","c03b","c04a","c04b","c05a","c05b","c06a","c06b","c07a","c07b","c08a","c09a","c09b","c10a","c10b","c11a","c11b","c12a","c12b","c13a","c14a","c14b","c15a","c15b","c16a","c16b","c16c","c17a","c17b","c18a","c18b","c19a","c19b","c20a","c20b","c20c","c21a","c21b","c22a","c22b","c22c","c23a","c23b","c24a","c24b","c24c","c25a","c25b","c26a","c26b","c27a","c27b","c27c","s01a","s02a","s03a","s04a","s05a","s06a","s07a","s08a","s09a","s10a","s11a","s12a","s13a","s14a","s15a","s16a","s16b","s17a","s18a","s19a","s20a","s20b","s21a","s22a","s22b","s23a","s24a","s24b","s25a","s26a","s26b","s27a","s27b"]}/*/IMGS*/;
 const imgUrl = (pack, key) => 'img/' + pack + '/' + key + '.webp';
 const hasImg = (pack, key) => !!(IMGS[pack] && IMGS[pack].includes(key));
 function imgOk(el) { el.parentNode.classList.remove('ld'); }
@@ -759,6 +784,7 @@ async function render() {
   if (!u) return go('#/');
   if (!parts[1]) return renderUnit(v, u);
   if (parts[1] === 'ex') return parts[2] ? renderExercise(v, u, parts[2]) : renderExList(v, u);
+  if (parts[1] === 'bac' && u.bacSoon) return go('#/' + u.id);
   if (parts[1] === 'bac') return parts[2] ? renderBac(v, u, parts[2]) : renderBacList(v, u);
   if (parts[1] === 'res') return renderRes(v, u);
   if (parts[1] === 'quiz') return renderQuiz(v, u);
@@ -773,7 +799,7 @@ function unitCards(list = UNITS.filter(visible)) {
     return `<button class="card" onclick="go('#/${u.id}')">
       <span class="unit-num">الوحدة ${u.num}</span>${isNew(u) ? '<span class="new-tag">جديد 🔥</span>' : ''}
       <h3>${esc(u.title)}</h3>
-      <div class="muted">${esc(u.sub)} · ${nEx(total)} · ${u.bac.length} بكالوريا</div>
+      <div class="muted">${esc(u.sub)} · ${nEx(total)} · ${u.bacSoon ? 'البكالوريات قريبا' : u.bac.length + ' بكالوريا'}</div>
       <div class="bar"><i style="width:${Math.round(d / total * 100)}%"></i></div>
       <div class="muted" style="margin-top:6px">أنجزت ${d} / ${total}</div>
     </button>`;
@@ -864,7 +890,8 @@ function renderUnit(v, u) {
     <div class="grid">
       <div class="tile" onclick="go('#/${u.id}/res')"><span>📖</span>الملخص<small>القوانين والقواعد</small></div>
       <div class="tile" onclick="go('#/${u.id}/ex')"><span>✏️</span>التمارين<small>${nEx(total)} مع الحل</small></div>
-      <div class="tile" onclick="go('#/${u.id}/bac')"><span>🎓</span>البكالوريات<small>${u.bac.length} موضوع مع التصحيح</small></div>
+      ${u.bacSoon ? `<div class="tile" style="opacity:.55;cursor:default" onclick="toast('🔒 البكالوريات السابقة قريبا')"><span>🔒</span>بكالوريات سابقة<small>قريبا</small></div>`
+        : `<div class="tile" onclick="go('#/${u.id}/bac')"><span>🎓</span>البكالوريات<small>${u.bac.length} موضوع مع التصحيح</small></div>`}
       <div class="tile" onclick="go('#/${u.id}/quiz')"><span>❓</span>اختبر نفسك<small>${best ? 'أفضل نتيجة: ' + best + '/' + u.quiz.length : u.quiz.length + ' سؤال'}</small></div>
       ${u.calcs.length ? `<div class="tile" style="grid-column:1/-1" onclick="go('#/${u.id}/calc')"><span>🧮</span>الحاسبات<small>${u.calcHint}</small></div>` : ''}
     </div>
@@ -872,7 +899,7 @@ function renderUnit(v, u) {
 }
 async function downloadUnit(uid) {
   const b = $('dlBtn'); b.disabled = true;
-  const packs = [uid + '-res', uid + '-ex', uid + '-co', uid + '-bac'];
+  const packs = [uid + '-res', uid + '-ex', uid + '-co']; if (!unit(uid).bacSoon) packs.push(uid + '-bac');
   try {
     const urls = [], old = [];
     for (const p of packs) IMGS[p] ? IMGS[p].forEach(k => urls.push(imgUrl(p, k))) : old.push(p);
@@ -1123,9 +1150,9 @@ function continueBtn() {
   if (!l || !l.h) return '';
   return `<button class="btn-line w100 cont" onclick="go('${esc(l.h)}')">▶️ كمّل وين حبست<small>${esc(l.t)}</small></button>`;
 }
-// مجالات البرنامج الرسمي. مجال فيه open: true يتفتح، والباقي "قريبا"
+// مجالات البرنامج الرسمي. المجال اللي ما فيه حتى وحدة ظاهرة يبان "قريبا"
 const DOMAINS = [
-  { id: '1', ord: 'الأول', icon: '📘', title: 'أعمال نهاية السنة', range: 'من 02 حتى 06', nums: ['02', '03', '04', '05', '06'], ws: true, open: true },
+  { id: '1', ord: 'الأول', icon: '📘', title: 'أعمال نهاية السنة', range: 'من 02 حتى 06', nums: ['02', '03', '04', '05', '06'], ws: true },
   { id: '2', ord: 'الثاني', icon: '📊', title: 'إعداد الكشوف المالية وتحليلها', range: 'من 07 حتى 10', nums: ['07', '08', '09', '10'],
     units: ['حسابات النتائج والميزانية الختامية', 'النتائج حسب الطبيعة', 'النتائج حسب الوظيفة', 'الميزانية الوظيفية'] },
   { id: '3', ord: 'الثالث', icon: '🏦', title: 'تمويل واختيار المشاريع الاستثمارية', range: 'من 11 حتى 13', nums: ['11', '12', '13'],
@@ -1136,10 +1163,11 @@ const DOMAINS = [
     units: ['التكاليف المتغيرة', 'التحميل العقلاني'] },
 ];
 const domUnits = m => UNITS.filter(u => visible(u) && m.nums.includes(u.num));
+const domOpen = m => domUnits(m).length > 0;  // المجال يتفتح وحدو كي تبان أول وحدة فيه
 function renderAcc(v) {
   setTop('التسيير المحاسبي والمالي', 'مجالات البرنامج', true);
   v.innerHTML = DOMAINS.map(m => {
-    if (!m.open) return `<div class="card soon dom"><span class="subj-ic">${m.icon}</span><span class="unit-num">المجال ${m.ord} · قريبا</span>
+    if (!domOpen(m)) return `<div class="card soon dom"><span class="subj-ic">${m.icon}</span><span class="unit-num">المجال ${m.ord} · قريبا</span>
       <h3>${m.title}</h3><div class="muted">الوحدات ${m.range}</div><div class="muted">${m.units.join(' · ')}</div></div>`;
     const us = domUnits(m), ws = m.ws && wsOn();
     const total = us.reduce((a, u) => a + u.axes[u.axes.length - 1].to, 0);
@@ -1149,10 +1177,11 @@ function renderAcc(v) {
   }).join('');
 }
 function renderDomain(v, id) {
-  const m = DOMAINS.find(x => x.id === id && x.open);
+  const m = DOMAINS.find(x => x.id === id && domOpen(x));
   if (!m) return go('#/acc');
   setTop(m.title, 'المجال ' + m.ord + ' · الوحدات ' + m.range, true);
-  v.innerHTML = unitCards(domUnits(m)) + (m.ws ? wsCard() : '');
+  const missing = m.id !== '1' && m.nums.some(n => !domUnits(m).some(u => u.num === n));
+  v.innerHTML = unitCards(domUnits(m)) + (m.ws ? wsCard() : '') + (missing ? '<div class="card soon"><h3>وحدات أخرى</h3><div class="muted">قريباً إن شاء الله…</div></div>' : '');
 }
 
 /* ---------- الرياضيات ---------- */

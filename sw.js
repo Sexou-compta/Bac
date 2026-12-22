@@ -1,5 +1,5 @@
 // Service worker : app utilisable sans internet, ouverture rapide même avec une connexion faible
-const CACHE = 'eleves-v47';
+const CACHE = 'eleves-v48';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png'];
 
 self.addEventListener('install', e => {
