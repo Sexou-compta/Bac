@@ -234,9 +234,11 @@ SOCIAL_ICONS.youtube = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 const YT_WS = { '16': 'wCLO01nFokc', '17': 'nejAVh5Ahy0' };
 /* بكالوريات المحاسبة : الوحدة -> { رقم الموضوع : الفيديو } */
 const YT_BAC = { u02: { '05': 'bmknOiW4f2s', '07': 'bmknOiW4f2s' } };
+/* فيديو الدرس : يبان في صفحة الوحدة */
+const YT_UNIT = { u08: 'l8MT4JM3wB8' };
 /* نافذة الإعلان على فيديو جديد : تطلع مرة وحدة لكل تلميذ، حتى تاريخ until */
-const YT_POP = { id: 'nejAVh5Ahy0', until: '2026-12-14T00:00:00+01:00',
-  title: 'فيديو جديد في القناة 🎬', text: 'الوضعية 17 (وضعيات شاملة) محلولة كاملة · الأسئلة الـ 6 خطوة بخطوة' };
+const YT_POP = { id: 'l8MT4JM3wB8', until: '2026-12-30T00:00:00+01:00',
+  title: 'فيديو جديد في القناة 🎬', text: 'درس حساب النتائج حسب الطبيعة · والملخص والتمارين بالحل في الوحدة 08' };
 const CONFIG = {
   bacDate: null,
   sumFrom: '2026-11-28T13:00:00+01:00',                              // تاريخ ظهور ملخصات ومواضيع الاقتصاد والقانون — مثال: '2026-11-29T17:00:00' (قبلها: فقط بـ ?preview)
@@ -714,8 +716,8 @@ function tiktokCard(src) {
   return `<a href="${CONFIG.tiktok}" target="_blank" style="text-decoration:none" onclick="track('tiktok-${src}','تيك توك بعد الحل',true)"><div class="card" style="display:flex;align-items:center;gap:12px;margin-top:16px;border-color:var(--pink);background:linear-gradient(135deg,#00262b,#1e1e1e 55%,#2a0016)"><img src="${TIKTOK_LOGO}" alt="TikTok" style="width:52px;height:52px;border-radius:12px;background:#fff;flex:none"><div><h3 style="margin:0;font-size:16px">حاب تراجع بطريقة أخرى؟</h3><div class="muted">شوف الفيديوهات تاعنا على TikTok</div></div></div></a>`;
 }
 const ytThumb = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-function ytCard(id, src) {
-  return `<a class="yt-card" href="https://youtu.be/${id}" target="_blank" rel="noopener" onclick="track('yt-${src}','فيديو يوتيوب ${src}',true)"><img src="${ytThumb(id)}" alt="" onerror="this.style.display='none'"><div><b>▶️ شوف الحل كامل بالفيديو</b><small>مع الأستاذ · على YouTube</small></div></a>`;
+function ytCard(id, src, title = 'شوف الحل كامل بالفيديو') {
+  return `<a class="yt-card" href="https://youtu.be/${id}" target="_blank" rel="noopener" onclick="track('yt-${src}','فيديو يوتيوب ${src}',true)"><img src="${ytThumb(id)}" alt="" onerror="this.style.display='none'"><div><b>▶️ ${title}</b><small>مع الأستاذ · على YouTube</small></div></a>`;
 }
 function ytPopup() {
   const p = YT_POP;
@@ -887,6 +889,7 @@ function renderUnit(v, u) {
   v.innerHTML = `
     <div class="card" style="cursor:default"><span class="unit-num">الوحدة ${u.num}</span><h3>${esc(u.title)}</h3>${u.sub.startsWith('الدرس') ? `<div class="muted">${esc(u.sub)}</div>` : ''}
       <div class="bar"><i style="width:${Math.round(d / total * 100)}%"></i></div><div class="muted" style="margin-top:6px">أنجزت ${d} / ${nEx(total)}</div></div>
+    ${YT_UNIT[u.id] ? ytCard(YT_UNIT[u.id], 'unit-' + u.id, 'شوف الدرس بالفيديو') : ''}
     <div class="grid">
       <div class="tile" onclick="go('#/${u.id}/res')"><span>📖</span>الملخص<small>القوانين والقواعد</small></div>
       <div class="tile" onclick="go('#/${u.id}/ex')"><span>✏️</span>التمارين<small>${nEx(total)} مع الحل</small></div>
