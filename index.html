@@ -46,6 +46,8 @@ a{color:var(--pink)}
 .card h3{font-size:18px;margin-bottom:4px}
 .card .muted{color:var(--muted);font-size:13px}
 .card.soon{opacity:.45;cursor:default}
+.card.soon.dom{opacity:.62}
+.card.soon.dom .unit-num{background:#444}
 .card.subj{border-right:5px solid var(--c)}
 .card.subj h3{color:var(--c)}
 .card.subj .bar i{background:var(--c)}
@@ -724,7 +726,7 @@ function track(path, title, event) {
 const PAGE_NAMES = { ex: 'التمارين', bac: 'البكالوريات', res: 'الملخص', quiz: 'الاختبار', calc: 'الحاسبات' };
 function trackRoute(parts) {
   if (!parts.length) return track('/', 'الصفحة الرئيسية');
-  if (parts[0] === 'acc') return track('/acc', 'المحاسبة · الوحدات');
+  if (parts[0] === 'acc') return track('/' + parts.join('/'), 'المحاسبة · ' + (parts[1] ? 'المجال ' + parts[1] : 'المجالات'));
   if (parts[0] === 'm') return track('/' + parts.join('/'), 'الرياضيات' + (parts[1] ? ' · المحور ' + parts[1] : '') + (parts[2] ? ' · ' + parts[2] : ''));
   if (BACS[parts[0]]) return track('/' + parts.join('/'), BACS[parts[0]].name + (parts[1] ? ' · ' + parts[1] : ''));
   if (parts[0] === 'ws') return track('/' + parts.join('/'), 'وضعيات شاملة' + (parts[1] ? ' · الوضعية ' + parts[1] : ''));
@@ -745,7 +747,7 @@ async function render() {
   setAccent();
   if (!parts.length) return renderHome(v);
   if (V2()) {
-    if (parts[0] === 'acc') return renderAcc(v);
+    if (parts[0] === 'acc') return parts[1] ? renderDomain(v, parts[1]) : renderAcc(v);
     if (parts[0] === 'm') return parts[2] ? renderMathEx(v, parts[1], parts[2]) : parts[1] ? renderMathAxis(v, parts[1]) : renderMath(v);
     if (BACS[parts[0]] && SUMS[parts[0]] && SUM_ON() && parts[1] === 'sum') return parts[2] ? renderSum(v, parts[0], parts[2]) : renderSumList(v, parts[0]);
     if (BACS[parts[0]] && SUMS[parts[0]] && SUM_ON() && parts[1] === 'sug') return parts[2] ? renderSug(v, parts[0], parts[2]) : renderSugList(v, parts[0]);
@@ -765,8 +767,8 @@ async function render() {
 }
 
 /* ---------- Accueil ---------- */
-function unitCards() {
-  return UNITS.filter(visible).map(u => {
+function unitCards(list = UNITS.filter(visible)) {
+  return list.map(u => {
     const total = u.axes[u.axes.length - 1].to, d = doneSet(u.id).size;
     return `<button class="card" onclick="go('#/${u.id}')">
       <span class="unit-num">الوحدة ${u.num}</span>${isNew(u) ? '<span class="new-tag">جديد 🔥</span>' : ''}
@@ -1121,9 +1123,36 @@ function continueBtn() {
   if (!l || !l.h) return '';
   return `<button class="btn-line w100 cont" onclick="go('${esc(l.h)}')">▶️ كمّل وين حبست<small>${esc(l.t)}</small></button>`;
 }
+// مجالات البرنامج الرسمي. مجال فيه open: true يتفتح، والباقي "قريبا"
+const DOMAINS = [
+  { id: '1', ord: 'الأول', icon: '📘', title: 'أعمال نهاية السنة', range: 'من 02 حتى 06', nums: ['02', '03', '04', '05', '06'], ws: true, open: true },
+  { id: '2', ord: 'الثاني', icon: '📊', title: 'إعداد الكشوف المالية وتحليلها', range: 'من 07 حتى 10', nums: ['07', '08', '09', '10'],
+    units: ['حسابات النتائج والميزانية الختامية', 'النتائج حسب الطبيعة', 'النتائج حسب الوظيفة', 'الميزانية الوظيفية'] },
+  { id: '3', ord: 'الثالث', icon: '🏦', title: 'تمويل واختيار المشاريع الاستثمارية', range: 'من 11 حتى 13', nums: ['11', '12', '13'],
+    units: ['مدخل تمويل التثبيتات', 'القروض العادية', 'اختيار المشاريع الاستثمارية'] },
+  { id: '4', ord: 'الرابع', icon: '🧮', title: 'حساب وتحليل التكاليف الكلية', range: 'من 14 حتى 15', nums: ['14', '15'],
+    units: ['معالجة الأعباء المحملة', 'التكاليف والنتيجة التحليلية'] },
+  { id: '5', ord: 'الخامس', icon: '📉', title: 'التكاليف الجزئية', range: 'من 16 حتى 17', nums: ['16', '17'],
+    units: ['التكاليف المتغيرة', 'التحميل العقلاني'] },
+];
+const domUnits = m => UNITS.filter(u => visible(u) && m.nums.includes(u.num));
 function renderAcc(v) {
-  setTop('التسيير المحاسبي والمالي', 'الوحدات', true);
-  v.innerHTML = unitCards() + wsCard() + '<div class="card soon"><h3>وحدات أخرى</h3><div class="muted">قريباً إن شاء الله…</div></div>';
+  setTop('التسيير المحاسبي والمالي', 'مجالات البرنامج', true);
+  v.innerHTML = DOMAINS.map(m => {
+    if (!m.open) return `<div class="card soon dom"><span class="subj-ic">${m.icon}</span><span class="unit-num">المجال ${m.ord} · قريبا</span>
+      <h3>${m.title}</h3><div class="muted">الوحدات ${m.range}</div><div class="muted">${m.units.join(' · ')}</div></div>`;
+    const us = domUnits(m), ws = m.ws && wsOn();
+    const total = us.reduce((a, u) => a + u.axes[u.axes.length - 1].to, 0);
+    const d = us.reduce((a, u) => a + doneSet(u.id).size, 0);
+    const fresh = us.some(isNew) || (ws && wsNew());
+    return subjCard('#/acc/' + m.id, ACC_COLOR, m.icon, 'المجال ' + m.ord + (fresh ? ' · جديد 🔥' : ''), m.title, `الوحدات ${m.range}${ws ? ' + وضعيات شاملة' : ''}`, d, total);
+  }).join('');
+}
+function renderDomain(v, id) {
+  const m = DOMAINS.find(x => x.id === id && x.open);
+  if (!m) return go('#/acc');
+  setTop(m.title, 'المجال ' + m.ord + ' · الوحدات ' + m.range, true);
+  v.innerHTML = unitCards(domUnits(m)) + (m.ws ? wsCard() : '');
 }
 
 /* ---------- الرياضيات ---------- */
