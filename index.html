@@ -100,6 +100,23 @@ h2.sec{font-size:16px;color:var(--pink);margin:18px 2px 10px}
 .list-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .list-item.done{border-color:var(--ok)}
 
+/* بطاقة «ثبت التطبيق» */
+.ins{position:fixed;left:0;right:0;bottom:0;z-index:98;display:flex;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s ease;pointer-events:none}
+.ins.on{transform:none}
+.ins .bx{pointer-events:auto;width:100%;max-width:460px;background:#1b1b1b;border:1.5px solid var(--pink);border-radius:20px;padding:16px;box-shadow:0 -8px 40px rgba(0,0,0,.7)}
+.ins .hd{display:flex;align-items:center;gap:12px}
+.ins .hd img{width:60px;height:60px;border-radius:14px;flex:none}
+.ins .hd b{display:block;font-size:18px;line-height:1.4}.ins .hd span{color:var(--muted);font-size:14px;line-height:1.6}
+.ins ol{list-style:none;margin:14px 0 0;display:flex;flex-direction:column;gap:9px}
+.ins li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.5}
+.ins li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pink);font-style:normal;font-weight:800;font-size:14px;display:grid;place-items:center}
+.ins li svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#4da3ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ins .bt{display:flex;gap:10px;margin-top:14px}
+.ins .bt button{min-height:48px;border-radius:12px;font-size:16px;font-weight:800;flex:1}
+.ins .bt .y{background:var(--pink);color:#fff;flex:2}.ins .bt .n{background:#2c2c2c;color:#ddd;font-weight:600}
+@media (prefers-reduced-motion:reduce){.ins{transition:none}}
+@media print{.ins{display:none!important}}
+
 /* Zoom overlay */
 #zoom{display:none;position:fixed;inset:0;background:#000;z-index:100;overflow:auto}
 #zoom.open{display:block}
@@ -3059,9 +3076,53 @@ function calc_cli() {
    Installation & hors ligne
    ============================================================ */
 let installEvent = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('installBtn').style.display = 'block'; });
-window.addEventListener('appinstalled', () => { $('installBtn').style.display = 'none'; track('install', 'تثبيت التطبيق', true); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('installBtn').style.display = 'block'; setTimeout(insTry, 2500); });
+window.addEventListener('appinstalled', () => { insClose(); $('installBtn').style.display = 'none'; track('install', 'تثبيت التطبيق', true); });
 async function installApp() { if (!installEvent) return; installEvent.prompt(); await installEvent.userChoice; installEvent = null; $('installBtn').style.display = 'none'; }
+/* ---------- بطاقة «ثبت التطبيق»: تخرج في الصفحة الرئيسية برك، و«من بعد» تسكتها 5 أيام ---------- */
+const UA = navigator.userAgent;
+const IN_APP = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|trill_/i.test(UA) || /Android.*; wv\)/.test(UA);
+const INS_DAYS = 5;
+let insEl = null;
+const insMode = () => isInstalled() ? '' : isIOS() ? (IN_APP ? 'ios-app' : 'ios') : IN_APP && /Android/i.test(UA) ? 'app' : installEvent ? 'ready' : '';
+function insTry() {
+  const m = insMode();
+  if (!m || insEl) return;
+  const p = store.get('ins', { n: 0, t: 0 });
+  if (Date.now() - p.t < INS_DAYS * 864e5 || (m !== 'ready' && p.n >= 4)) return;
+  // ما تخرجش فوق نافذة أخرى ولا وسط الدرس: نستناو
+  if (!/^(#\/?)?$/.test(location.hash) || document.querySelector('.yt-pop,#shareBox') || document.hidden) { setTimeout(insTry, 3000); return; }
+  store.set('ins', { n: p.n + 1, t: Date.now() });
+  insShow(m);
+}
+function insShow(m) {
+  const share = '<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>';
+  const step = a => '<ol>' + a.map((x, i) => `<li><i>${i + 1}</i><span>${x}</span></li>`).join('') + '</ol>';
+  const T = {
+    ready: ['باطل، وما يحتاجش Play Store.', '', 'ثبت'],
+    app: ['باش يتثبت، لازم تحلو في Chrome.', '', 'حلو في Chrome'],
+    ios: ['باطل، وما يحتاجش App Store.', step([`اضغط على زر المشاركة ${share}`, 'اختار «إضافة إلى الشاشة الرئيسية»<br><small dir="ltr">Sur l’écran d’accueil</small>', 'اضغط «إضافة»']), ''],
+    'ios-app': ['باش يتثبت، لازم تحلو في Safari.', step(['انسخ الرابط من هنا', 'حل Safari وحطو فيه']), 'انسخ الرابط'],
+  }[m];
+  const el = insEl = document.createElement('div');
+  el.className = 'ins'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'ثبت التطبيق');
+  el.innerHTML = `<div class="bx"><div class="hd"><img src="icon-192.png" alt=""><div><b>ثبت تطبيق أستاذ الشارع</b><span>${T[0]}</span></div></div>${T[1]}
+    <div class="bt">${T[2] ? `<button class="y">${T[2]}</button>` : ''}<button class="n">${T[2] ? 'من بعد' : 'فهمت'}</button></div></div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+  el.querySelector('.n').onclick = () => { track('ins-later/' + m, 'بطاقة التثبيت: من بعد', true); insClose(); };
+  const y = el.querySelector('.y');
+  if (y) y.onclick = () => {
+    track('ins-yes/' + m, 'بطاقة التثبيت: ضغط', true);
+    if (m === 'ready') { insClose(); installApp(); }
+    else if (m === 'app') location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    else copyLink();
+  };
+  track('ins-show/' + m, 'بطاقة التثبيت: ظهرت', true);
+}
+function insClose() { const el = insEl; if (!el) return; insEl = null; el.classList.remove('on'); setTimeout(() => el.remove(), 400); }
+if (IN_APP || isIOS()) setTimeout(insTry, 3500);
+window.addEventListener('hashchange', insClose);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
