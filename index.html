@@ -748,7 +748,9 @@ function tiktokCard(src) {
   if (!CONFIG.tiktok) return '';
   return `<a href="${CONFIG.tiktok}" target="_blank" style="text-decoration:none" onclick="track('tiktok-${src}','تيك توك بعد الحل',true)"><div class="card" style="display:flex;align-items:center;gap:12px;margin-top:16px;border-color:var(--pink);background:linear-gradient(135deg,#00262b,#1e1e1e 55%,#2a0016)"><img src="${TIKTOK_LOGO}" alt="TikTok" style="width:52px;height:52px;border-radius:12px;background:#fff;flex:none"><div><h3 style="margin:0;font-size:16px">حاب تراجع بطريقة أخرى؟</h3><div class="muted">شوف الفيديوهات تاعنا على TikTok</div></div></div></a>`;
 }
-const ytThumb = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+/* غلاف الفيديو من عندنا (img/yt/<id>.webp) كي يكون موجود، وإلا من يوتيوب */
+const YT_COVERS = ['nMS0qtFaM6M'];
+const ytThumb = id => YT_COVERS.includes(id) ? 'img/yt/' + id + '.webp' : 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
 function ytCard(id, src, title = 'شوف الحل كامل بالفيديو') {
   return `<a class="yt-card" href="https://youtu.be/${id}" target="_blank" rel="noopener" onclick="track('yt-${src}','فيديو يوتيوب ${src}',true)"><img src="${ytThumb(id)}" alt="" onerror="this.style.display='none'"><div><b>▶️ ${title}</b><small>مع الأستاذ · على YouTube</small></div></a>`;
 }
