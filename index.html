@@ -643,7 +643,6 @@ const UNITS = [
   exLabels: {},
   videos: {},
   ltrNote: true,
-  resNote: 'في المؤسسة التجارية، إذا كانت إعانات الاستغلال (ح/74)، حتى هي تُطرح من كلفة المبيعات: ح/600 + أعباء وظيفة الشراء − ح/74',
   // noSol: موضوع بلا تصحيح (قرار الأستاذ: محلولين بالفيديو في VIP برك). ما نحطوش صورة bc تاعهم هنا
   bac: [
     { k:'01', year:2025, subj:'الموضوع الثاني', grp:'حسب الوظيفة برك', topics:'حساب النتائج حسب الوظيفة – المجاهيل', noSol:true },
@@ -1051,7 +1050,6 @@ async function renderRes(v, u) {
   v.innerHTML = '<p class="empty">⏳ جاري التحميل…</p>';
   let html = '<p class="hint">اضغط على أي صفحة لتكبيرها 🔍</p>';
   html += ltrHint(u.ltrNote);
-  if (u.resNote) html += `<div class="verdict info" style="margin-bottom:10px">⚠️ <b>رد بالك:</b> ${esc(u.resNote)}</div>`;
   for (const k of u.resPages) html += await img(u.id + '-res', k, 'ملخص');
   v.innerHTML = html;
 }
